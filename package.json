@@ -4,6 +4,8 @@
   "description": "PWA Horarios de autobús de la línea T14 en sentido Zaragoza y viceversa",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "exportar": "node scripts/exportar-horarios.js",
+    "test": "node scripts/exportar-horarios.js --comprobar"
   }
 }

@@ -44,6 +44,8 @@ Bus-Horarios/
 | Comando | Descripción |
 | :--- | :--- |
 | `npm start` | Inicia el servidor de desarrollo local en `http://localhost:8080` |
+| `npm run exportar` | Regenera `horarios.json` desde `schedule-data.js` (obligatorio al cambiar horarios) |
+| `npm test` | Comprueba que `horarios.json` está al día |
 | `python generate_assets.py` | Genera los iconos de la app a partir de especificaciones vectoriales |
 
 ---
@@ -91,7 +93,13 @@ Siguiendo el estándar de convención definido en `Nas-Infra`:
    - **Por Hora (`#by-time-screen`)**: Filtra las salidas a partir de una hora específica seleccionada por el usuario.
    - **Explorador de Horarios (`#explorer-screen`)**: Tabla interactiva completa con filtros por tipo de día, línea, sentido y hora.
 
-3. **Almacenamiento Local y Preferencias**:
+3. **`horarios.json` (endpoint para Nova)**:
+   - Copia en JSON de `schedule-data.js` (`{version, linea, festivos, rutas}`, con las rutas tal cual), que lee el
+     asistente Nova para contestar «¿a qué hora sale el bus de Borja a Tarazona?». Nginx lo sirve sin caché.
+   - **Al cambiar `schedule-data.js`: `npm run exportar`** y commitear los dos. `npm test` falla si no están al día
+     (y comprueba que cada viaje tenga una hora por parada y en orden).
+
+4. **Almacenamiento Local y Preferencias**:
    - Persistencia de la parada preferida del usuario en `localStorage` (`selectedStop`).
    - Persistencia del tema claro/oscuro en `localStorage` (`app-theme`).
 
